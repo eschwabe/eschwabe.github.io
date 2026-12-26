@@ -36,7 +36,7 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
 plugins: ['jekyll-seo-tag', 'jekyll-sitemap']
-exclude: ['README.md', 'AGENTS.md', 'LICENSE', 'Gemfile', 'Gemfile.lock', '.worktrees', '.ai', '.sass-cache']
+exclude: ['README.md', 'AGENTS.md', 'LICENSE', 'Gemfile', 'Gemfile.lock', 'vendor', '.worktrees', '.ai', '.sass-cache']
 
 defaults:
   - scope:
