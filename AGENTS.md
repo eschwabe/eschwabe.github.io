@@ -1,10 +1,10 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for coding agents working in this repository.
 
 ## Overview
 
-Personal Jekyll blog served by GitHub Pages at https://www.ericschwabe.com (custom domain set in `CNAME`). Pushing to `master` triggers the GitHub Pages build; there is no CI, test suite, or linter.
+Personal Jekyll blog served by GitHub Pages at https://www.ericschwabe.com (custom domain set in `CNAME`). Merging to `master` triggers the GitHub Pages build and updates the live site. CI builds the site on each pull request; there is no test suite or linter.
 
 ## Commands
 
@@ -30,3 +30,7 @@ bundle exec jekyll build       # build into _site/ (gitignored)
 ## Dependencies
 
 The `github-pages` umbrella gem was intentionally removed (it pinned a vulnerable rubyzip via jekyll-remote-theme). The Gemfile lists only what the site uses: Jekyll 3.10, jekyll-seo-tag, jekyll-sitemap, kramdown-parser-gfm, plus `base64`/`bigdecimal`/`webrick` for Ruby 3.4+. Don't re-add `github-pages`. Most commits are Dependabot bumps to `Gemfile.lock`.
+
+## Changes
+
+Changes to `master` go through a pull request. Files in the repository root are published unless they are listed under `exclude` in `_config.yml`, so add new non-site files there.
