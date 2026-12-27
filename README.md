@@ -1,37 +1,35 @@
-## Welcome to GitHub Pages
+# ericschwabe.com
 
-You can use the [editor on GitHub](https://github.com/eschwabe/eschwabe.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+Source for [www.ericschwabe.com](https://www.ericschwabe.com), a personal site and blog. It is built with [Jekyll](https://jekyllrb.com/) 3.10 and a hand-written theme, and hosted on GitHub Pages.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## Run locally
 
-### Markdown
+Requires Ruby and [Bundler](https://bundler.io/).
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
-
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```sh
+bundle install
+bundle exec jekyll serve    # http://localhost:4000, rebuilds on change
+bundle exec jekyll build    # writes the site to _site/
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+Restart `jekyll serve` after changing `_config.yml`.
 
-### Jekyll Themes
+## Layout
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/eschwabe/eschwabe.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+| Path | Contents |
+| --- | --- |
+| `_posts/` | Blog posts |
+| `_data/projects.yml` | Projects on the home page |
+| `_layouts/`, `_includes/` | Page templates |
+| `_sass/`, `assets/` | Styles; colors, type and spacing are in `_sass/_tokens.scss` |
+| `images/` | Post images |
 
-### Support or Contact
+To add a post, create `_posts/YYYY-MM-DD-slug.markdown` with `title`, `date`, `categories` and `tags` in the front matter.
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+## Deployment
+
+Merging to `master` publishes the site through GitHub Pages. Pull requests are checked with a full site build.
+
+## License
+
+The code and theme are available under the [MIT License](LICENSE). Posts and images are not covered by it.
