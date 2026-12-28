@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## Overview
 
-Personal Jekyll blog served by GitHub Pages at https://www.ericschwabe.com (custom domain set in `CNAME`). Merging to `master` triggers the GitHub Pages build and updates the live site. CI builds the site on each pull request; there is no test suite or linter.
+Personal Jekyll blog served by GitHub Pages at https://www.ericschwabe.com (custom domain set in `CNAME`). Merging to `master` triggers the GitHub Pages build and updates the live site. CI builds the site on each pull request; there is no test suite or linter. Cloudflare Pages (project `eschwabe-github-io`) publishes a preview of each branch; it does not serve the live site.
 
 ## Commands
 
