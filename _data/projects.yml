@@ -10,5 +10,5 @@
   graphic: llm-inference-server.svg
 - title: WebGL experiments
   description: Tessellation, painting, a small CAD tool, lighting and texture mapping, from a 2015 graphics course.
-  url: /graphics-webgl/
+  url: https://www.ericschwabe.com/graphics-webgl/
   graphic: webgl-experiments.svg
