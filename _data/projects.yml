@@ -1,8 +1,11 @@
 # Projects on the home page, in order. The first one gets the large tile.
+# "url" is where the tile goes: the running project if there is one, otherwise its repo.
+# "code" adds a separate link to the repo. Leave it out when "url" is already the repo.
 # "graphic" names an SVG in _includes/graphics/. Leave it out for a text-only tile.
 - title: Acute Peril
   description: A neon arena shooter for the browser, solo or with a friend. You are a triangle. Everything else wants you gone.
-  url: https://github.com/eschwabe/acute-peril-game
+  url: https://acute-peril.ericschwabe.com
+  code: https://github.com/eschwabe/acute-peril-game
   graphic: acute-peril.svg
 - title: LLM inference server
   description: A small server that runs a language model on a Mac, written in plain PyTorch to see how serving many people at once really works.
@@ -11,4 +14,5 @@
 - title: WebGL experiments
   description: Tessellation, painting, a small CAD tool, lighting and texture mapping, from a 2015 graphics course.
   url: https://www.ericschwabe.com/graphics-webgl/
+  code: https://github.com/eschwabe/graphics-webgl
   graphic: webgl-experiments.svg

@@ -22,6 +22,7 @@ layout: default
       <div class="tile__body">
         <h3 class="tile__title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
         <p class="tile__text">{{ project.description }}</p>
+        {% if project.code %}<a class="tile__code" href="{{ project.code }}" aria-label="Code for {{ project.title }} on GitHub">{% include icons/github.svg %} Code</a>{% endif %}
       </div>
     </li>
     {% endfor %}

@@ -20,7 +20,7 @@ bundle exec jekyll build       # build into _site/ (gitignored)
 
 - **Theme**: hand-written, no gem theme. `_layouts/default.html` is the page shell (`{% seo %}`, header/footer includes, an inline pre-paint script that applies the saved light/dark choice). `assets/css/style.scss` imports partials from `_sass/` (`_tokens` holds all colors/type/spacing as CSS custom properties, redefined for dark mode). Sass is the old Ruby Sass converter from Jekyll 3.10: use `@import`, no `@use`, no native CSS nesting, and avoid bare `min()`/`max()` (Sass functions).
 - **Layouts**: `default` ← `home` / `post` / `page`. Posts get `layout: post` and `comments: true` from `defaults` in `_config.yml`.
-- **Home page**: `_layouts/home.html` shows the name, GitHub and LinkedIn links, project tiles and the 3 most recent posts. Projects come from `_data/projects.yml`; the first gets the large tile.
+- **Home page**: `_layouts/home.html` shows the name, GitHub and LinkedIn links, project tiles and the 3 most recent posts. Projects come from `_data/projects.yml`; the first gets the large tile. A tile opens the running project if there is one, with `code` as a separate link to its repo.
 - **Header**: section tabs and the theme button. The name also appears there on every page except the home page, which shows it in large type.
 - **Project graphics**: SVGs in `_includes/graphics/`, inlined so they can use the theme's custom properties from `_tokens`.
 - **About page**: `about.md`. Its `profile` front matter fills the ProfilePage structured data in `_includes/profile-schema.html`.
