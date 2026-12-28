@@ -1,13 +1,14 @@
+{% assign home_url = '/' | relative_url %}
+{% assign blog_url = '/blog/' | relative_url %}
+{% assign about_url = '/about/' | relative_url %}
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {% unless page.layout == 'home' %}<a class="site-header__brand" href="{{ home_url }}">{{ site.title }}</a>{% endunless %}
     <nav class="site-nav" aria-label="Main">
-      {% assign blog_url = '/blog/' | relative_url %}
-      {% assign about_url = '/about/' | relative_url %}
-      <a href="{{ '/' | relative_url }}#projects">Projects</a>
+      <a href="{{ home_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ blog_url }}"{% if page.url == '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ about_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      {% include theme-toggle.html %}
     </nav>
+    {% include theme-toggle.html %}
   </div>
 </header>

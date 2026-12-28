@@ -55,12 +55,12 @@ main.container {
 .site-header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-4);
   min-height: 3.5rem;
 }
 
 .site-header__brand {
+  line-height: 1.15;
   color: var(--text);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -79,13 +79,15 @@ main.container {
 }
 
 .site-nav a {
+  padding-block: 0.6rem;
+  border-bottom: 2px solid transparent;
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 500;
 }
 
 @media (max-width: 26rem) {
-  .site-header__inner { gap: var(--space-2); }
+  .site-header__inner { gap: var(--space-3); }
   .site-nav { gap: 0.8rem; }
 }
 
@@ -94,7 +96,13 @@ main.container {
   color: var(--text);
 }
 
+.site-nav a[aria-current="page"] {
+  border-color: currentColor;
+}
+
 .theme-toggle {
+  flex: none;
+  margin-left: auto;
   display: inline-grid;
   place-items: center;
   width: 2rem;
