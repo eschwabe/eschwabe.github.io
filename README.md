@@ -30,6 +30,8 @@ To add a post, create `_posts/YYYY-MM-DD-slug.markdown` with `title`, `date`, `c
 
 Merging to `master` publishes the site through GitHub Pages. Pull requests are checked with a full site build.
 
+Cloudflare Pages builds a preview of each branch pushed to this repository. The link is in the pull request's checks, and it updates with every push. Previews never change the live site. Links to `/graphics-webgl/` don't work in previews, because those pages come from another repository.
+
 ## License
 
 The code and theme are available under the [MIT License](LICENSE). Posts and images are not covered by it.
