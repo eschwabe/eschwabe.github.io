@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Interviews: Data Structures"
+description: "Basic data structures, how they are built and how efficient they are."
 date:   2016-03-27 01:00:00 -0800
 categories: interviews
 tags: interview data-structures

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Experiments with WebGL"
+description: "What I built in a Coursera graphics course, and what I thought of it."
 date:   2016-05-01 18:00:00 -0800
 categories: classes
 tags: coursera classes webgl

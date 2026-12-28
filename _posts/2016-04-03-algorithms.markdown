@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Interviews: Algorithms"
+description: "Basic algorithms, where they apply and how efficient they are."
 date:   2016-04-03 20:00:00 -0800
 categories: interviews
 tags: interview algorithms

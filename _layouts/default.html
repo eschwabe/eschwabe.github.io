@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0f13" media="(prefers-color-scheme: dark)">
     <script>
       // Apply a saved theme choice before first paint to avoid a flash.
       try {
@@ -14,11 +14,13 @@
         if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
       } catch (e) {}
     </script>
+    <link rel="preload" href="{{ '/assets/fonts/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 
 {% seo %}
+{% if page.profile %}{% include profile-schema.html %}{% endif %}
   </head>
 
   <body>

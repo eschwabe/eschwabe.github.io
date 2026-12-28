@@ -1,4 +1,14 @@
-- title: WebGL Experiments
-  description: Interactive 3D scenes built for Coursera's WebGL course — tessellation, painting, a geometric CAD tool, lighting, and texture mapping.
+# Projects on the home page, in order. The first one gets the large tile.
+# "graphic" names an SVG in _includes/graphics/. Leave it out for a text-only tile.
+- title: Acute Peril
+  description: A neon arena shooter for the browser, solo or with a friend. You are a triangle. Everything else wants you gone.
+  url: https://github.com/eschwabe/acute-peril-game
+  graphic: acute-peril.svg
+- title: LLM inference server
+  description: A small server that runs a language model on a Mac, written in plain PyTorch to see how serving many people at once really works.
+  url: https://github.com/eschwabe/llm-inference-server
+  graphic: llm-inference-server.svg
+- title: WebGL experiments
+  description: Tessellation, painting, a small CAD tool, lighting and texture mapping, from a 2015 graphics course.
   url: /graphics-webgl/
-  tags: [WebGL, JavaScript, Graphics]
+  graphic: webgl-experiments.svg

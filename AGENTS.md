@@ -20,12 +20,16 @@ bundle exec jekyll build       # build into _site/ (gitignored)
 
 - **Theme**: hand-written, no gem theme. `_layouts/default.html` is the page shell (`{% seo %}`, header/footer includes, an inline pre-paint script that applies the saved light/dark choice). `assets/css/style.scss` imports partials from `_sass/` (`_tokens` holds all colors/type/spacing as CSS custom properties, redefined for dark mode). Sass is the old Ruby Sass converter from Jekyll 3.10: use `@import`, no `@use`, no native CSS nesting, and avoid bare `min()`/`max()` (Sass functions).
 - **Layouts**: `default` ← `home` / `post` / `page`. Posts get `layout: post` and `comments: true` from `defaults` in `_config.yml`.
-- **Home page**: `index.html` (`layout: home`) — its body is the hero bio; projects come from `_data/projects.yml`; shows the 3 most recent posts.
+- **Home page**: `_layouts/home.html` shows the name, GitHub and LinkedIn links, project tiles and the 3 most recent posts. Projects come from `_data/projects.yml`; the first gets the large tile.
+- **Project graphics**: SVGs in `_includes/graphics/`, inlined so they can use the theme's custom properties from `_tokens`.
+- **About page**: `about.md`. Its `profile` front matter fills the ProfilePage structured data in `_includes/profile-schema.html`.
+- **Fonts**: Geist, self-hosted in `assets/fonts/`.
+- **Share image**: `assets/preview.png`, set for every page in `_config.yml` defaults. A page can set its own `image`.
 - **Blog index**: `blog/index.html` lists all posts grouped by year. No pagination.
-- **Includes**: `header`, `footer`, `social-links` (inline SVG icons), `post-list`, `theme-toggle`, `giscus`.
+- **Includes**: `header`, `footer`, `social-links` (icons are in `_includes/icons/`), `post-list`, `theme-toggle`, `giscus`.
 - **Comments**: giscus (GitHub Discussions). Renders only when `giscus.repo_id` and `giscus.category_id` are set in `_config.yml`.
 - **Feed**: `feed.xml` is a hand-written Liquid RSS template (not the jekyll-feed plugin). `jekyll-sitemap` generates `sitemap.xml` and `robots.txt`.
-- **Posts**: `_posts/YYYY-MM-DD-slug.markdown` with front matter `title`, `date` (with `-0800` offset), `categories`, `tags`. Images live in `images/` named with the post's date prefix.
+- **Posts**: `_posts/YYYY-MM-DD-slug.markdown` with front matter `title`, `description` (shown on tiles and in the blog index), `date` (with `-0800` offset), `categories`, `tags`. Images live in `images/` named with the post's date prefix.
 
 ## Dependencies
 
