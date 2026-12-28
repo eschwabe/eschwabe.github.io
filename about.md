@@ -18,4 +18,4 @@ I began my career at Boeing, where I spent ten years on flight-test data. I buil
 
 I have a master's degree in computer science from the University of Washington and a bachelor's in computer engineering from Washington State University.
 
-My full work history is on [LinkedIn](https://www.linkedin.com/in/eschwabe/), and my projects are on [GitHub](https://github.com/eschwabe).
+My full work history is on [LinkedIn](https://www.linkedin.com/in/eschwabe/), and my projects are on [GitHub](https://github.com/eschwabe). I also post now and then on [X](https://x.com/ericschwabe).
