@@ -30,12 +30,25 @@ h1, h2, h3, h4, h5, h6 {
 
 a {
   color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
 }
 
 a:hover {
   color: var(--accent-hover);
+}
+
+// Links are never underlined. Color and weight mark them, with a plain color
+// change on hover.
+.prose a,
+.section-link,
+.hero__links a,
+.tile__code {
+  color: var(--accent);
+  font-weight: 500;
+
+  &:hover {
+    color: var(--text);
+  }
 }
 
 :focus-visible {
@@ -62,6 +75,14 @@ img {
 
 .skip-link:focus {
   top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

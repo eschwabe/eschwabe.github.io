@@ -2,40 +2,44 @@
 layout: default
 ---
 <section class="hero">
-  {% if site.author.avatar %}
-  <img class="hero__avatar" src="{{ site.author.avatar | relative_url }}" alt="" width="96" height="96">
-  {% endif %}
-  <h1 class="hero__title">Hi, I'm {{ site.author.name | split: " " | first }}.</h1>
-  <div class="hero__bio">
-    {{ content }}
+  <div class="hero__text">
+    <h1 class="hero__title">{{ site.author.name }}</h1>
+    {% if page.intro %}<p class="hero__intro">{{ page.intro }}</p>{% endif %}
   </div>
-  {% include social-links.html %}
+  <ul class="hero__links">
+    {% if site.github_username %}<li><a href="https://github.com/{{ site.github_username }}">{% include icons/github.svg %} GitHub</a></li>{% endif %}
+    {% if site.linkedin_username %}<li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">{% include icons/linkedin.svg %} LinkedIn</a></li>{% endif %}
+  </ul>
 </section>
 
 {% if site.data.projects.size > 0 %}
-<section class="home-section" aria-labelledby="projects-heading">
-  <h2 id="projects-heading" class="section-heading">Projects</h2>
+<section class="home-section" id="projects" aria-labelledby="projects-heading">
+  <div class="section-heading-row">
+    <h2 id="projects-heading" class="section-heading">Projects</h2>
+    <a class="section-link" href="{{ '/projects/' | relative_url }}">All projects</a>
+  </div>
   <ul class="project-grid">
-    {% for project in site.data.projects %}
-    <li class="project-card">
-      <h3 class="project-card__title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-      <p class="project-card__description">{{ project.description }}</p>
-      {% if project.tags %}
-      <ul class="tag-list">
-        {% for tag in project.tags %}<li class="tag">{{ tag }}</li>{% endfor %}
-      </ul>
-      {% endif %}
-    </li>
+    {% for project in site.data.projects limit: 3 %}
+    {% include project-tile.html project=project heading="h3" %}
     {% endfor %}
   </ul>
 </section>
 {% endif %}
 
-<section class="home-section" aria-labelledby="writing-heading">
+<section class="home-section" aria-labelledby="blog-heading">
   <div class="section-heading-row">
-    <h2 id="writing-heading" class="section-heading">Recent writing</h2>
-    <a class="section-link" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+    <h2 id="blog-heading" class="section-heading">Blog</h2>
+    <a class="section-link" href="{{ '/blog/' | relative_url }}">All posts</a>
   </div>
-  {% assign recent = site.posts | slice: 0, 3 %}
-  {% include post-list.html posts=recent excerpts=true %}
+  <ul class="post-grid">
+    {% for post in site.posts limit: 3 %}
+    <li class="tile">
+      <div class="tile__body">
+        <time class="tile__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time>
+        <h3 class="tile__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="tile__text">{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
 </section>

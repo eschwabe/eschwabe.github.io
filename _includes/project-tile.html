@@ -1,0 +1,8 @@
+<li class="tile">
+  {% if include.project.graphic %}{% include graphics/{{ include.project.graphic }} %}{% endif %}
+  <div class="tile__body">
+    <{{ include.heading }} class="tile__title"><a href="{{ include.project.url | relative_url }}">{{ include.project.title }}</a></{{ include.heading }}>
+    <p class="tile__text">{{ include.project.description }}</p>
+    {% if include.project.code %}<a class="tile__code" href="{{ include.project.code }}" aria-label="Code for {{ include.project.title }} on GitHub">{% include icons/github.svg %} Code</a>{% endif %}
+  </div>
+</li>

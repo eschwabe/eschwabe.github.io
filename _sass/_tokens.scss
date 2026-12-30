@@ -1,25 +1,34 @@
 // Design tokens. Colors are redefined for dark mode, either from the OS
 // preference or an explicit choice saved by the theme toggle.
 
-:root {
-  --bg: #fbfaf8;
-  --surface: #ffffff;
-  --text: #1d1f22;
-  --text-muted: #5c6168;
-  --border: #e4e2dd;
-  --accent: #2f5d50;
-  --accent-hover: #1f4238;
-  --accent-soft: #e6efeb;
-  --code-bg: #f3f1ed;
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+:root {
+  --bg: #ffffff;
+  --surface: #f3f3f5;
+  --text: #17181c;
+  --text-muted: #5a5d66;
+  --border: #dcdde2;
+  --accent: #3434d6;
+  --accent-hover: #1f1f96;
+  --accent-soft: #ebebfb;
+  --code-bg: #f3f3f5;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.92rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
   --step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.85rem);
-  --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.75rem);
+  --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.6rem);
+
+  --step-4: clamp(2.9rem, 1.9rem + 4.4vw, 4.75rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -28,21 +37,47 @@
   --space-5: 2.5rem;
   --space-6: 4rem;
 
-  --radius: 10px;
+  --radius: 14px;
   --measure: 68ch;
-  --container: 46rem;
+  --container: 75rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  // Project graphics that change with the theme
+  --llm-bg: #ffe2b8;
+  --llm-1: #f26b3a;
+  --llm-2: #f7a13d;
+  --llm-3: #d8456b;
+  --llm-4: #fbc56d;
+  --llm-start: #5b1f3d;
+  --webgl-bg: #dfe2ff;
+  --webgl-1: #2b2bd0;
+  --webgl-2: #4d4df2;
+  --webgl-3: #7b7dfa;
+  --webgl-4: #a7aaff;
 }
 
 @mixin dark-tokens {
-  --bg: #141517;
-  --surface: #1c1e21;
-  --text: #e8e6e3;
-  --text-muted: #a2a7ad;
-  --border: #2e3135;
-  --accent: #8cc7b3;
-  --accent-hover: #b0dccd;
-  --accent-soft: #1f2e29;
-  --code-bg: #1f2124;
+  --bg: #0e0f13;
+  --surface: #1b1c22;
+  --text: #f2f2f4;
+  --text-muted: #a9abb6;
+  --border: #33353e;
+  --accent: #ffe14d;
+  --accent-hover: #fff0a0;
+  --accent-soft: #2a2818;
+  --code-bg: #1b1c22;
+
+  --llm-bg: #231a2e;
+  --llm-1: #8a5cf0;
+  --llm-2: #c06bd8;
+  --llm-3: #5d6df0;
+  --llm-4: #e58bb0;
+  --llm-start: #ffffff;
+  --webgl-bg: #0f1a33;
+  --webgl-1: #cfe0ff;
+  --webgl-2: #8fb4ff;
+  --webgl-3: #5a86f5;
+  --webgl-4: #3557c4;
 }
 
 @media (prefers-color-scheme: dark) {

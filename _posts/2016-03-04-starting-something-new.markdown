@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Starting Something New"
+description: "Who I am, and why I started a blog."
 date:   2016-03-04 22:51:00 -0800
 categories: self
 tags: profile about

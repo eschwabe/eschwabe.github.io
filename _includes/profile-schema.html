@@ -1,0 +1,19 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "jobTitle": {{ page.profile.job_title | jsonify }},
+    "worksFor": { "@type": "Organization", "name": {{ page.profile.employer | jsonify }} },
+    "sameAs": [
+      "https://github.com/{{ site.github_username }}",
+      "https://www.linkedin.com/in/{{ site.linkedin_username }}/",
+      "https://x.com/{{ site.twitter_username }}"
+    ]
+  }
+}
+</script>

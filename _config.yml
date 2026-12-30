@@ -38,7 +38,16 @@ kramdown:
 plugins: ['jekyll-seo-tag', 'jekyll-sitemap']
 exclude: ['README.md', 'AGENTS.md', 'LICENSE', 'Gemfile', 'Gemfile.lock', 'vendor', '.worktrees', '.ai', '.sass-cache']
 
+# Shown when a page is shared, unless the page sets its own image
 defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/preview.png
+        width: 1200
+        height: 630
+        alt: Eric Schwabe
   - scope:
       path: ""
       type: posts

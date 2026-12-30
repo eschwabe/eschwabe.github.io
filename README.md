@@ -19,12 +19,13 @@ Restart `jekyll serve` after changing `_config.yml`.
 | Path | Contents |
 | --- | --- |
 | `_posts/` | Blog posts |
-| `_data/projects.yml` | Projects on the home page |
+| `_data/projects.yml` | Projects, for the home and Projects pages |
+| `_includes/graphics/` | Project graphics (SVG) |
 | `_layouts/`, `_includes/` | Page templates |
-| `_sass/`, `assets/` | Styles; colors, type and spacing are in `_sass/_tokens.scss` |
+| `_sass/`, `assets/` | Styles and fonts; colors, type and spacing are in `_sass/_tokens.scss` |
 | `images/` | Post images |
 
-To add a post, create `_posts/YYYY-MM-DD-slug.markdown` with `title`, `date`, `categories` and `tags` in the front matter.
+To add a post, create `_posts/YYYY-MM-DD-slug.markdown` with `title`, `description`, `date`, `categories` and `tags` in the front matter.
 
 ## Deployment
 
