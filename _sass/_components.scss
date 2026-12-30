@@ -218,17 +218,20 @@
   transition: background 0.3s, color 0.2s;
 }
 
-.post-grid .tile:hover {
+.tile:hover {
   background: var(--accent-soft);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .post-grid .tile__title {
-    transition: transform 0.35s var(--ease);
+  // Margins, not a transform: a transform would shrink the title link's
+  // click area from the whole tile to the title.
+  .tile__title {
+    transition: margin 0.35s var(--ease);
   }
 
-  .post-grid .tile:hover .tile__title {
-    transform: translateX(0.4rem);
+  .tile:hover .tile__title {
+    margin-right: -0.4rem;
+    margin-left: 0.4rem;
   }
 
   // Acute Peril: the ship advances and fires, the enemies spin
