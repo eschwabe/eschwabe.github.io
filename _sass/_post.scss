@@ -73,6 +73,14 @@
   color: var(--text-muted);
 }
 
+.prose .diagram {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin: var(--space-4) auto var(--space-5);
+}
+
 .prose img {
   display: block;
   margin: var(--space-4) auto;
