@@ -64,12 +64,10 @@
   align-items: center;
   gap: var(--space-2);
   min-height: 2.75rem;
-  color: var(--text);
-  font-weight: 500;
 }
 
-.hero__links a:hover {
-  color: var(--accent);
+.hero__links a::after {
+  margin-left: calc(-1 * var(--space-2));
 }
 
 // Sections
@@ -143,7 +141,6 @@
 
 .tile__title a {
   color: var(--text);
-  text-decoration: none;
 }
 
 // Make the whole tile clickable via the title link.
@@ -164,7 +161,7 @@
 }
 
 .tile:hover .tile__title a {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .tile__text {
@@ -183,8 +180,11 @@
   gap: 0.4em;
   margin-top: var(--space-2);
   padding: var(--space-1) 0;
-  color: var(--text);
   font-size: var(--step--1);
+}
+
+.tile__code::after {
+  margin-left: -0.4em;
 }
 
 @media (min-width: 40rem) {
@@ -215,6 +215,78 @@
   .project-grid .tile:first-child {
     grid-row: span 2;
   }
+}
+
+// Pointing at a tile brings it to life. Each project graphic marks its moving
+// parts with art- classes. Devices without a pointer, and people who ask for
+// less motion, get the still version.
+
+.tile,
+.tile__title a {
+  transition: background 0.3s, color 0.2s;
+}
+
+.post-grid .tile:hover {
+  background: var(--accent-soft);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .post-grid .tile__title {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .post-grid .tile:hover .tile__title {
+    transform: translateX(0.4rem);
+  }
+
+  .social-links a,
+  .theme-toggle {
+    transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1), background 0.2s, color 0.2s;
+  }
+
+  .social-links a:hover,
+  .theme-toggle:hover {
+    transform: scale(1.14);
+  }
+
+  .post-list__title a {
+    display: inline-block;
+    transition: transform 0.35s var(--ease), color 0.2s;
+  }
+
+  .post-list__title a:hover {
+    transform: translateX(0.4rem);
+  }
+
+  // Acute Peril: the ship advances and fires, the enemies spin
+  .art-ship { transition: transform 0.7s var(--ease); }
+  .art-foe { transition: transform 1.3s var(--ease); }
+  .tile:hover .art-ship { transform: translate(17px, -11px); }
+  .tile:hover .art-foe { transform: rotate(var(--turn)); }
+  .tile:hover .art-shots { animation: art-shots 0.45s linear infinite; }
+
+  // LLM server: rows of tokens write themselves out
+  .tile:hover .art-row {
+    animation: art-write 0.9s cubic-bezier(0.3, 0.2, 0.3, 1) both;
+    animation-delay: calc(var(--row) * 70ms);
+  }
+
+  // WebGL: the mesh turns
+  .art-mesh {
+    transform-origin: 240px 150px;
+    transition: transform 1.3s var(--ease);
+  }
+  .tile:hover .art-mesh { transform: rotate(120deg) scale(1.18); }
+}
+
+// One step is the gap between shots, so the loop has no visible seam.
+@keyframes art-shots {
+  to { transform: translate(39px, -24.5px); }
+}
+
+@keyframes art-write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 // Tags
@@ -267,7 +339,6 @@
 
 .post-list__title a {
   color: var(--text);
-  text-decoration: none;
 }
 
 .post-list__title a:hover {

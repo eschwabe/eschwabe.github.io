@@ -30,12 +30,49 @@ h1, h2, h3, h4, h5, h6 {
 
 a {
   color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
 }
 
 a:hover {
   color: var(--accent-hover);
+}
+
+// Arrow shapes, used as masks so they take the link's color.
+$arrow-here: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6H11M6.5 1.5L11 6L6.5 10.5'/%3E%3C/svg%3E");
+$arrow-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10L10 2M3.5 2H10V8.5'/%3E%3C/svg%3E");
+
+// Links are never underlined. Color and a small arrow mark them instead:
+// up and out for other sites, straight ahead for this one.
+.prose a,
+.section-link,
+.hero__links a,
+.tile__code {
+  font-weight: 500;
+
+  &::after {
+    // The word joiner keeps the arrow on the same line as the last word.
+    content: "\2060";
+    padding-right: 1em;
+    background: currentColor;
+    -webkit-mask: $arrow-here no-repeat 0.24em 55% / 0.62em 0.62em;
+    mask: $arrow-here no-repeat 0.24em 55% / 0.62em 0.62em;
+    transition: -webkit-mask-position 0.3s var(--ease), mask-position 0.3s var(--ease);
+  }
+
+  &:hover::after {
+    -webkit-mask-position: 0.38em 55%;
+    mask-position: 0.38em 55%;
+  }
+
+  &[href^="http"]::after {
+    -webkit-mask-image: $arrow-out;
+    mask-image: $arrow-out;
+  }
+
+  &[href^="http"]:hover::after {
+    -webkit-mask-position: 0.38em 25%;
+    mask-position: 0.38em 25%;
+  }
 }
 
 :focus-visible {
@@ -62,6 +99,14 @@ img {
 
 .skip-link:focus {
   top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
