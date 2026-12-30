@@ -16,18 +16,11 @@ layout: default
 <section class="home-section" id="projects" aria-labelledby="projects-heading">
   <div class="section-heading-row">
     <h2 id="projects-heading" class="section-heading">Projects</h2>
-    <a class="section-link" href="https://github.com/{{ site.github_username }}?tab=repositories">All on GitHub</a>
+    <a class="section-link" href="{{ '/projects/' | relative_url }}">All projects</a>
   </div>
   <ul class="project-grid">
-    {% for project in site.data.projects %}
-    <li class="tile">
-      {% if project.graphic %}{% include graphics/{{ project.graphic }} %}{% endif %}
-      <div class="tile__body">
-        <h3 class="tile__title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-        <p class="tile__text">{{ project.description }}</p>
-        {% if project.code %}<a class="tile__code" href="{{ project.code }}" aria-label="Code for {{ project.title }} on GitHub">{% include icons/github.svg %} Code</a>{% endif %}
-      </div>
-    </li>
+    {% for project in site.data.projects limit: 3 %}
+    {% include project-tile.html project=project heading="h3" %}
     {% endfor %}
   </ul>
 </section>

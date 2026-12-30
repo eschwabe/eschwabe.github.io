@@ -1,11 +1,12 @@
 {% assign home_url = '/' | relative_url %}
+{% assign projects_url = '/projects/' | relative_url %}
 {% assign blog_url = '/blog/' | relative_url %}
 {% assign about_url = '/about/' | relative_url %}
 <header class="site-header">
   <div class="container site-header__inner">
     {% unless page.layout == 'home' %}<a class="site-header__brand" href="{{ home_url }}">{{ site.title }}</a>{% endunless %}
     <nav class="site-nav" aria-label="Main">
-      <a href="{{ home_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ projects_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ blog_url }}"{% if page.url == '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ about_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
     </nav>

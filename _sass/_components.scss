@@ -209,6 +209,42 @@
   }
 }
 
+// Projects page: one wide tile per project, graphic beside the text
+
+.project-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .project-list .tile {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .project-list .tile__art {
+    flex: 0 0 42%;
+    align-self: stretch;
+    width: 42%;
+  }
+
+  .project-list .tile__body {
+    flex: 1;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .project-list .tile__title {
+    font-size: var(--step-2);
+  }
+
+  .project-list .tile__text {
+    font-size: var(--step-0);
+  }
+}
+
 // Pointing at a tile brings it to life. Each project graphic marks its moving
 // parts with art- classes. Devices without a pointer, and people who ask for
 // less motion, get the still version.

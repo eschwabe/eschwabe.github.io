@@ -1,4 +1,5 @@
-# Projects on the home page, in order. The first one gets the large tile.
+# Every project, in order. The Projects page lists them all. The home page shows
+# the first three, and the first one gets the large tile.
 # "url" is where the tile goes: the running project if there is one, otherwise its repo.
 # "code" adds a separate link to the repo. Leave it out when "url" is already the repo.
 # "graphic" names an SVG in _includes/graphics/. Leave it out for a text-only tile.

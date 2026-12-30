@@ -1,0 +1,16 @@
+---
+layout: default
+title: Projects
+description: Personal projects by Eric Schwabe, with links to try them and to their code.
+permalink: /projects/
+---
+<div class="section-heading-row">
+  <h1 class="page-title">Projects</h1>
+  <a class="section-link" href="https://github.com/{{ site.github_username }}?tab=repositories">All on GitHub</a>
+</div>
+
+<ul class="project-list">
+  {% for project in site.data.projects %}
+  {% include project-tile.html project=project heading="h2" %}
+  {% endfor %}
+</ul>

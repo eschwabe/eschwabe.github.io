@@ -20,13 +20,14 @@ bundle exec jekyll build       # build into _site/ (gitignored)
 
 - **Theme**: hand-written, no gem theme. `_layouts/default.html` is the page shell (`{% seo %}`, header/footer includes, an inline pre-paint script that applies the saved light/dark choice). `assets/css/style.scss` imports partials from `_sass/` (`_tokens` holds all colors/type/spacing as CSS custom properties, redefined for dark mode). Sass is the old Ruby Sass converter from Jekyll 3.10: use `@import`, no `@use`, no native CSS nesting, and avoid bare `min()`/`max()` (Sass functions).
 - **Layouts**: `default` ← `home` / `post` / `page`. Posts get `layout: post` and `comments: true` from `defaults` in `_config.yml`.
-- **Home page**: `_layouts/home.html` shows the name, a tagline (`intro` in `index.html`), GitHub and LinkedIn links, project tiles and the 3 most recent posts. Projects come from `_data/projects.yml`; the first gets the large tile. A tile opens the running project if there is one, with `code` as a separate link to its repo.
-- **Header**: section tabs and the theme button. The name also appears there on every page except the home page, which shows it in large type.
+- **Home page**: `_layouts/home.html` shows the name, a tagline (`intro` in `index.html`), GitHub and LinkedIn links, the first 3 projects and the 3 most recent posts. Projects come from `_data/projects.yml`; the first gets the large tile. A tile opens the running project if there is one, with `code` as a separate link to its repo.
+- **Header**: section tabs and the theme button. The name also appears there, linking home, on every page except the home page, which shows it in large type and has no tab.
 - **Links**: no underlines except the current section tab. Accent color and weight mark them, with a color change on hover, set in `_sass/_base.scss`.
 - **Project graphics**: SVGs in `_includes/graphics/`, inlined so they can use the theme's custom properties from `_tokens`. Moving parts carry `art-` classes, animated on hover in `_sass/_components.scss`.
 - **About page**: `about.md`. Its `profile` front matter fills the ProfilePage structured data in `_includes/profile-schema.html`.
 - **Fonts**: Geist, self-hosted in `assets/fonts/`.
 - **Share image**: `assets/preview.png`, set for every page in `_config.yml` defaults. A page can set its own `image`.
+- **Projects page**: `projects/index.html` lists every project. It shares `_includes/project-tile.html` with the home page.
 - **Blog index**: `blog/index.html` lists all posts grouped by year. No pagination.
 - **Includes**: `header`, `footer`, `social-links` (icons are in `_includes/icons/`), `post-list`, `theme-toggle`, `giscus`.
 - **Comments**: giscus (GitHub Discussions). Renders only when `giscus.repo_id` and `giscus.category_id` are set in `_config.yml`.
