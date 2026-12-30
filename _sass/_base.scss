@@ -37,24 +37,17 @@ a:hover {
   color: var(--accent-hover);
 }
 
-// Links are never underlined. They sit on a tint that fills with the accent
-// color from the left on hover.
+// Links are never underlined. Color and weight mark them, with a plain color
+// change on hover.
 .prose a,
 .section-link,
 .hero__links a,
 .tile__code {
-  padding: 0.08em 0.4em;
-  border-radius: 0.35em;
-  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0% 100%, var(--link-bg);
-  color: var(--text);
+  color: var(--accent);
   font-weight: 500;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 0.32s var(--ease), color 0.2s;
 
   &:hover {
-    background-size: 100% 100%, auto;
-    color: var(--bg);
+    color: var(--text);
   }
 }
 
