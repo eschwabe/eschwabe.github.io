@@ -36,6 +36,13 @@ main.container {
   letter-spacing: -0.03em;
 }
 
+.page-photo {
+  display: block;
+  width: 13rem;
+  margin-top: var(--space-4);
+  border-radius: var(--radius);
+}
+
 // Header
 
 .site-header {

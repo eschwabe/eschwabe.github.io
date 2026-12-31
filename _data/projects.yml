@@ -4,16 +4,16 @@
 # "code" adds a separate link to the repo. Leave it out when "url" is already the repo.
 # "graphic" names an SVG in _includes/graphics/. Leave it out for a text-only tile.
 - title: Acute Peril
-  description: A neon arena shooter for the browser, solo or with a friend. You are a triangle. Everything else wants you gone.
+  description: A dual-stick arena shooter that runs in your browser, solo or co-op. You are a triangle and all the other shapes want to destroy you. Runs a stateless server in the cloud to relay messages between clients.
   url: https://acute-peril.ericschwabe.com
   code: https://github.com/eschwabe/acute-peril-game
   graphic: acute-peril.svg
 - title: LLM inference server
-  description: A small server that runs a language model on a Mac, written in plain PyTorch to see how serving many people at once really works.
+  description: A small language model server for the Mac, written in plain PyTorch. I built it to learn how to serve small LLM requests for multiple clients at once.
   url: https://github.com/eschwabe/llm-inference-server
   graphic: llm-inference-server.svg
 - title: WebGL experiments
-  description: Tessellation, painting, a small CAD tool, lighting and texture mapping, from a 2015 graphics course.
+  description: Five interactive 3D graphics demos, from twisting triangles to a textured, lit scene. I made them for an online WebGL course in 2015.
   url: https://www.ericschwabe.com/graphics-webgl/
   code: https://github.com/eschwabe/graphics-webgl
   graphic: webgl-experiments.svg
