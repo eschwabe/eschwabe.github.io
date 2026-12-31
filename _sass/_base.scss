@@ -28,27 +28,17 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
+// Every link follows one rule: accent color, turning to the text color on
+// hover, never underlined. Two kinds differ: titles that open a page (tiles and
+// the site name) are the reverse, and the tabs are set in _layout.scss.
 a {
   color: var(--accent);
+  font-weight: 500;
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--accent-hover);
-}
-
-// Links are never underlined. Color and weight mark them, with a plain color
-// change on hover.
-.prose a,
-.section-link,
-.hero__links a,
-.tile__code {
-  color: var(--accent);
-  font-weight: 500;
-
-  &:hover {
-    color: var(--text);
-  }
+  color: var(--text);
 }
 
 :focus-visible {
@@ -71,6 +61,10 @@ img {
   color: var(--bg);
   border-radius: var(--radius);
   z-index: 10;
+}
+
+.skip-link:hover {
+  color: var(--bg);
 }
 
 .skip-link:focus {

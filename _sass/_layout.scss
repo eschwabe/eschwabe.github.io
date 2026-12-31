@@ -26,10 +26,6 @@ main.container {
   .split {
     grid-template-columns: 13rem minmax(0, 1fr);
   }
-
-  .split__main--only {
-    grid-column: 2;
-  }
 }
 
 .page-title {
@@ -50,6 +46,7 @@ main.container {
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(10px);
   backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-header__inner {
@@ -72,21 +69,15 @@ main.container {
 
 .site-nav {
   display: flex;
-  align-items: center;
+  align-self: stretch;
   gap: var(--space-4);
-  font-size: var(--step--1);
 }
 
 .site-nav a {
-  padding-block: 0.6rem;
-  border-bottom: 2px solid transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
   color: var(--text-muted);
-  font-weight: 500;
-}
-
-@media (max-width: 26rem) {
-  .site-header__inner { gap: var(--space-3); }
-  .site-nav { gap: 0.8rem; }
 }
 
 .site-nav a:hover,
@@ -94,8 +85,31 @@ main.container {
   color: var(--text);
 }
 
-.site-nav a[aria-current="page"] {
-  border-color: currentColor;
+// The bar sits on the header's bottom edge. It marks the current tab, and
+// grows in under a tab you point at.
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--border);
+  transform: scaleX(0);
+  transition: transform 0.25s var(--ease);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.site-nav a[aria-current="page"]::after {
+  background: var(--accent);
+}
+
+@media (max-width: 26rem) {
+  .site-header__inner { gap: var(--space-3); }
+  .site-nav { gap: 0.8rem; font-size: var(--step--1); }
 }
 
 .theme-toggle {
