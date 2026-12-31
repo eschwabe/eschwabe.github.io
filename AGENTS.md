@@ -24,7 +24,7 @@ bundle exec jekyll build       # build into _site/ (gitignored)
 - **Header**: section tabs and the theme button. The name also appears there, linking home, on every page except the home page, which shows it in large type and has no tab.
 - **Links**: one rule in `_sass/_base.scss`: accent color, text color on hover, no underline. Tile titles and the site name are the reverse. Only the section tabs have an underline, set in `_sass/_layout.scss`.
 - **Project graphics**: SVGs in `_includes/graphics/`, inlined so they can use the theme's custom properties from `_tokens`. Moving parts carry `art-` classes, animated on hover in `_sass/_components.scss`.
-- **About page**: `about.md`. Its `profile` front matter fills the ProfilePage structured data in `_includes/profile-schema.html`.
+- **About page**: `about.md`. `photo` in its front matter shows beside the text. Strip metadata from photos before committing them. Its `profile` front matter fills the ProfilePage structured data in `_includes/profile-schema.html`.
 - **Fonts**: Geist, self-hosted in `assets/fonts/`.
 - **Share image**: `assets/preview.png`, set for every page in `_config.yml` defaults. A page can set its own `image`.
 - **Projects page**: `projects/index.html` lists every project. It shares `_includes/project-tile.html` with the home page.
