@@ -50,7 +50,7 @@ That needs both browsers to agree on the time, and their clocks don't. Rather th
 
 Phones lock. Wi-Fi drops. People switch apps to send their friend the room code.
 
-When the connection drops, the run pauses and the browser tries again every second and a half, for up to 90 seconds. Each player has a random key, so the relay knows the difference between someone coming back and a stranger with the same code. A guest who returns gets their upgrades back. A host who loses their guest can also carry on alone.
+When the connection drops, the run pauses and the browser tries again every second and a half, for up to 90 seconds. The host's browser has a random key, so while the guest waits, a stranger with the room code can't take the host's place. A guest who returns gets their upgrades back. A host who loses their guest can also carry on alone.
 
 The one thing it can't survive is the host quitting. The game lives in their browser, so it ends when they leave.
 
