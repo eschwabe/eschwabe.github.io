@@ -9,6 +9,12 @@ permalink: /blog/
 {% for year in years %}
 <section class="split archive-year">
   <h2 class="split__side archive-year__heading">{{ year.name }}</h2>
-  <div class="split__main">{% include post-list.html posts=year.items %}</div>
+  <div class="split__main">
+    <ul class="post-stack">
+      {% for post in year.items %}
+      {% include post-tile.html post=post heading="h3" %}
+      {% endfor %}
+    </ul>
+  </div>
 </section>
 {% endfor %}

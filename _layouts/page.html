@@ -2,7 +2,10 @@
 layout: default
 ---
 <article class="split">
-  <h1 class="split__side page-title">{{ page.title }}</h1>
+  <div class="split__side">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.photo %}<img class="page-photo" src="{{ page.photo.path | relative_url }}" width="{{ page.photo.width }}" height="{{ page.photo.height }}" alt="{{ page.photo.alt }}">{% endif %}
+  </div>
   <div class="split__main prose">
     {{ content }}
   </div>

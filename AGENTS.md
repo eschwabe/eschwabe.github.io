@@ -22,15 +22,15 @@ bundle exec jekyll build       # build into _site/ (gitignored)
 - **Layouts**: `default` ← `home` / `post` / `page`. Posts get `layout: post` and `comments: true` from `defaults` in `_config.yml`.
 - **Home page**: `_layouts/home.html` shows the name, a tagline (`intro` in `index.html`), GitHub and LinkedIn links, the first 3 projects and the 3 most recent posts. Projects come from `_data/projects.yml`; the first gets the large tile. A tile opens the running project if there is one, with `code` as a separate link to its repo.
 - **Header**: section tabs and the theme button. The name also appears there, linking home, on every page except the home page, which shows it in large type and has no tab.
-- **Links**: no underlines except the current section tab. Accent color and weight mark them, with a color change on hover, set in `_sass/_base.scss`.
+- **Links**: one rule in `_sass/_base.scss`: accent color, text color on hover, no underline. Tile titles and the site name are the reverse. Only the section tabs have an underline, set in `_sass/_layout.scss`.
 - **Project graphics**: SVGs in `_includes/graphics/`, inlined so they can use the theme's custom properties from `_tokens`. Moving parts carry `art-` classes, animated on hover in `_sass/_components.scss`.
 - **Post diagrams**: inline SVGs in `_includes/diagrams/` with the `diagram` class, included from the post.
-- **About page**: `about.md`. Its `profile` front matter fills the ProfilePage structured data in `_includes/profile-schema.html`.
+- **About page**: `about.md`. `photo` in its front matter shows beside the text. Strip metadata from photos before committing them. Its `profile` front matter fills the ProfilePage structured data in `_includes/profile-schema.html`.
 - **Fonts**: Geist, self-hosted in `assets/fonts/`.
 - **Share image**: `assets/preview.png`, set for every page in `_config.yml` defaults. A page can set its own `image`.
 - **Projects page**: `projects/index.html` lists every project. It shares `_includes/project-tile.html` with the home page.
-- **Blog index**: `blog/index.html` lists all posts grouped by year. No pagination.
-- **Includes**: `header`, `footer`, `social-links` (icons are in `_includes/icons/`), `post-list`, `theme-toggle`, `giscus`.
+- **Blog index**: `blog/index.html` lists all posts as tiles, grouped by year. No pagination.
+- **Includes**: `header`, `footer`, `social-links` (icons are in `_includes/icons/`), `post-tile` (home page, blog index and the end of each post), `theme-toggle`, `giscus`.
 - **Comments**: giscus (GitHub Discussions). Renders only when `giscus.repo_id` and `giscus.category_id` are set in `_config.yml`.
 - **Feed**: `feed.xml` is a hand-written Liquid RSS template (not the jekyll-feed plugin). `jekyll-sitemap` generates `sitemap.xml` and `robots.txt`.
 - **Posts**: `_posts/YYYY-MM-DD-slug.markdown` with front matter `title`, `description` (shown on tiles and in the blog index), `date` (with `-0800` offset), `categories`, `tags`. Images live in `images/` named with the post's date prefix.

@@ -7,7 +7,8 @@
     "@type": "Person",
     "name": {{ site.author.name | jsonify }},
     "url": {{ site.url | jsonify }},
-    "jobTitle": {{ page.profile.job_title | jsonify }},
+    {% if page.photo %}"image": {{ page.photo.path | absolute_url | jsonify }},
+    {% endif %}"jobTitle": {{ page.profile.job_title | jsonify }},
     "worksFor": { "@type": "Organization", "name": {{ page.profile.employer | jsonify }} },
     "sameAs": [
       "https://github.com/{{ site.github_username }}",

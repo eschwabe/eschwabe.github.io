@@ -33,13 +33,7 @@ layout: default
   </div>
   <ul class="post-grid">
     {% for post in site.posts limit: 3 %}
-    <li class="tile">
-      <div class="tile__body">
-        <time class="tile__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time>
-        <h3 class="tile__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <p class="tile__text">{{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}</p>
-      </div>
-    </li>
+    {% include post-tile.html post=post heading="h3" %}
     {% endfor %}
   </ul>
 </section>
