@@ -1,0 +1,14 @@
+...@light
+
+vars.d2-config.title: "Acute Peril: how the two browsers talk"
+
+layout: grid {columns: 1; gap: 88}
+
+host: "Host's browser\nruns the game" {class: key; width: 340}
+relay: "Relay on Cloudflare\npasses messages along" {class: part; width: 340}
+guest: "Guest's browser\nflies its own ship, draws the rest" {class: part; width: 340}
+
+host -> relay: everything in\nthe arena
+relay -> guest
+guest -> relay: its ship and\nwhat it hit
+relay -> host

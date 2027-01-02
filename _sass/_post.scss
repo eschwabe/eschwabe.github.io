@@ -83,20 +83,23 @@
   color: var(--text-muted);
 }
 
-.prose .diagram {
-  display: block;
-  width: 100%;
-  max-width: 30rem;
-  height: auto;
-  margin: var(--space-4) auto var(--space-5);
-}
-
 .prose img {
   display: block;
   margin: var(--space-4) auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
+
+// Each diagram has a light and a dark drawing. The feed shows the light one.
+@mixin dark-diagram {
+  .prose .diagram { content: var(--dark); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-diagram; }
+}
+
+:root[data-theme="dark"] { @include dark-diagram; }
 
 .prose hr {
   margin: var(--space-5) 0;

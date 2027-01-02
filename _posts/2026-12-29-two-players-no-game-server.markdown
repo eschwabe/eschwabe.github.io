@@ -20,7 +20,7 @@ The player who starts a room is the host. Their browser runs everything: enemies
 
 Something still has to connect the two. That is a small relay on Cloudflare. Each room is a [Durable Object](https://developers.cloudflare.com/durable-objects/), a tiny program that lives as long as the room does. It holds two connections and copies each player's messages to the other. It never looks inside them, and it stores nothing. The whole room is under a hundred lines of code, and most of those deal with people joining, leaving and coming back.
 
-{% include diagrams/coop-relay.svg %}
+{% include diagram.html name="coop-relay" width="374" height="429" alt="The host's browser runs the game and sends everything in the arena through the relay to the guest's browser. The guest's browser sends its ship and what it hit back the same way." %}
 
 Each side sends 20 messages a second. The host's message lists every moving thing in the arena at 13 bytes each, so 60 enemies and shots take less than a kilobyte.
 

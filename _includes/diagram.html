@@ -1,0 +1,1 @@
+{% assign file = "/images/diagrams/" | append: include.name | relative_url %}<img class="diagram" src="{{ file }}.svg" style="--dark: url({{ file }}-dark.svg)" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}">
